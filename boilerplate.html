@@ -47,6 +47,38 @@ body {
 <h2>Copy the following JSON string answer to the hosting peer:</h2>
 <output id="joinSignal" class="monospace"></output>
 </form>
+
+<script>
+/*
+ * User interface elements.
+ */
+const HOST_BUTTON = document.querySelector('#host');
+const JOIN_BUTTON = document.querySelector('#join');
+const DISCONNECT_BUTTON = document.querySelector('#disconnect');
+const HOST_FORM = document.querySelector('#hostForm');
+const HOST_SIGNAL = document.querySelector('#hostSignal');
+const JOIN_FORM = document.querySelector('#joinForm');
+const JOIN_SIGNAL = document.querySelector('#joinSignal');
+
+/*
+ * Reset the user interface elements to their initial states.
+ */
+function resetUI() {
+  HOST_BUTTON.setAttribute('class', '');
+  JOIN_BUTTON.setAttribute('class', '');
+  DISCONNECT_BUTTON.setAttribute('class', 'hidden');
+  HOST_FORM.setAttribute('class', 'hidden');
+  JOIN_FORM.setAttribute('class', 'hidden');
+}
+
+JOIN_BUTTON.addEventListener('click', (event) => {
+  HOST_BUTTON.setAttribute('class', 'hidden');
+  JOIN_BUTTON.setAttribute('class', 'hidden');
+  JOIN_FORM.setAttribute('class', '');
+
+  event.preventDefault();
+});
+</script>
 </body>
 
 </html>
