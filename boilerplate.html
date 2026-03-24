@@ -71,6 +71,26 @@ function resetUI() {
   JOIN_FORM.setAttribute('class', 'hidden');
 }
 
+/*
+ * Add the event listeners to the data channel in channel.
+ */
+function addListenersToChannel(channel) {
+  channel.addEventListener('open', (event) => {
+    console.log('Data channel is open.');
+
+    resetUI();
+    HOST_BUTTON.setAttribute('class', 'hidden');
+    JOIN_BUTTON.setAttribute('class', 'hidden');
+    DISCONNECT_BUTTON.setAttribute('class', '');
+  });
+  channel.addEventListener('message', (event) => {
+  });
+  channel.addEventListener('close', (event) => {
+    console.log('Data channel is closed.');
+    resetUI();
+  });
+}
+
 JOIN_BUTTON.addEventListener('click', (event) => {
   HOST_BUTTON.setAttribute('class', 'hidden');
   JOIN_BUTTON.setAttribute('class', 'hidden');
