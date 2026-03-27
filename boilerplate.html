@@ -71,6 +71,16 @@ function resetUI() {
   JOIN_FORM.setAttribute('class', 'hidden');
 }
 
+function logError(error) {
+  console.trace(error);
+}
+
+function dumpSignal(element, object) {
+  if (element != null) {
+    element.textContent = JSON.stringify(object);
+  }
+}
+
 /*
  * Add the event listeners to the data channel in channel.
  */
