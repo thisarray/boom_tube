@@ -91,6 +91,46 @@ function addListenersToChannel(channel) {
   });
 }
 
+let connection, channel, signal;
+
+HOST_BUTTON.addEventListener('click', (event) => {
+  HOST_BUTTON.setAttribute('class', 'hidden');
+  JOIN_BUTTON.setAttribute('class', 'hidden');
+  HOST_FORM.setAttribute('class', '');
+
+  connection = new RTCPeerConnection(CONNECTION_CONFIG);
+  channel = connection.createDataChannel('channel');
+  addListenersToChannel(channel);
+
+  // Object to hold the connection description and ICE candidates
+  signal = {
+    description: null,
+    candidates: []
+  }
+
+  // Add an event listener to add ICE candidates
+  connection.addEventListener('icecandidate', (event) => {
+    if (event.candidate != null) {
+      console.log('New ICE candidate.');
+      signal['candidates'].push(event.candidate.toJSON());
+      dumpSignal(HOST_SIGNAL, signal);
+    }
+  });
+
+  // Add an event listener to start negotiation
+  connection.addEventListener('negotiationneeded', (event) => {
+    connection.createOffer()
+    .then((offer) => connection.setLocalDescription(offer))
+    .then(() => {
+      signal.description = connection.localDescription.toJSON();
+      dumpSignal(HOST_SIGNAL, signal);
+    })
+    .catch(logError);
+  });
+
+  event.preventDefault();
+});
+
 JOIN_BUTTON.addEventListener('click', (event) => {
   HOST_BUTTON.setAttribute('class', 'hidden');
   JOIN_BUTTON.setAttribute('class', 'hidden');
