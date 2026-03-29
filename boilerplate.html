@@ -148,6 +148,28 @@ JOIN_BUTTON.addEventListener('click', (event) => {
 
   event.preventDefault();
 });
+
+HOST_FORM.addEventListener('submit', (event) => {
+  let object = JSON.parse(event.target.answer.value);
+
+  if (object['description'] != null) {
+    let description = object['description'];
+    if (description.type === 'answer') {
+      connection.setRemoteDescription(description)
+      .then(() => {
+        // addIceCandidate() must be called after setRemoteDescription()
+        if (Array.isArray(object['candidates'])) {
+          for (let c of object['candidates']) {
+            connection.addIceCandidate(new RTCIceCandidate(c));
+          }
+        }
+      })
+      .catch(logError);
+    }
+  }
+
+  event.preventDefault();
+});
 </script>
 </body>
 
