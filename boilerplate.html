@@ -170,6 +170,59 @@ HOST_FORM.addEventListener('submit', (event) => {
 
   event.preventDefault();
 });
+
+JOIN_FORM.addEventListener('submit', (event) => {
+  let object = JSON.parse(event.target.offer.value);
+
+  if (object['description'] != null) {
+    let description = object['description'];
+    if (description.type === 'offer') {
+      // Object to hold the connection description and ICE candidates
+      signal = {
+        description: null,
+        candidates: []
+      }
+
+      connection = new RTCPeerConnection(CONNECTION_CONFIG);
+
+      // Listen for the data channel on the host connection
+      connection.addEventListener('datachannel', (event) => {
+        channel = event.channel;
+        addListenersToChannel(channel);
+      });
+
+      // Add an event listener to add ICE candidates
+      connection.addEventListener('icecandidate', (event) => {
+        if (event.candidate != null) {
+          console.log('New ICE candidate.');
+          signal['candidates'].push(event.candidate.toJSON());
+          dumpSignal(JOIN_SIGNAL, signal);
+        }
+      });
+
+      connection.setRemoteDescription(description)
+      .then(() => {
+        // addIceCandidate() must be called after setRemoteDescription()
+        if (Array.isArray(object['candidates'])) {
+          for (let c of object['candidates']) {
+            connection.addIceCandidate(new RTCIceCandidate(c));
+          }
+        }
+      })
+      .catch(logError);
+
+      connection.createAnswer()
+      .then((answer) => connection.setLocalDescription(answer))
+      .then(() => {
+        signal.description = connection.localDescription.toJSON();
+        dumpSignal(JOIN_SIGNAL, signal);
+      })
+      .catch(logError);
+    }
+  }
+
+  event.preventDefault();
+});
 </script>
 </body>
 
