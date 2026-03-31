@@ -149,6 +149,33 @@ JOIN_BUTTON.addEventListener('click', (event) => {
   event.preventDefault();
 });
 
+DISCONNECT_BUTTON.addEventListener('click', (event) => {
+  if (channel != null) {
+    channel.close();
+  }
+  if (connection != null) {
+    // Log statistics on the data channel before closing
+    connection.getStats()
+    .then((stats) => {
+      stats.forEach((report) => {
+        if (report.type === 'data-channel') {
+          console.log(report);
+        }
+      });
+    })
+    .then(() => connection.close());
+  }
+
+  signal = {
+    description: null,
+    candidates: []
+  }
+
+  resetUI();
+
+  event.preventDefault();
+});
+
 HOST_FORM.addEventListener('submit', (event) => {
   let object = JSON.parse(event.target.answer.value);
 
