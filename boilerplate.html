@@ -50,6 +50,13 @@ body {
 
 <script>
 /*
+ * Only use a STUN server and no TURN server.
+ */
+const CONNECTION_CONFIG = {
+  iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+}
+
+/*
  * User interface elements.
  */
 const HOST_BUTTON = document.querySelector('#host');
