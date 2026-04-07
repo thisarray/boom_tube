@@ -100,6 +100,10 @@ const HOST_SIGNAL = document.querySelector('#hostSignal');
 const JOIN_FORM = document.querySelector('#joinForm');
 const JOIN_SIGNAL = document.querySelector('#joinSignal');
 
+const MAIN = document.querySelector('main');
+const CHAT_FORM = document.querySelector('#chatForm');
+const CHAT_HISTORY = document.querySelector('#chatHistory');
+
 /*
  * Reset the user interface elements to their initial states.
  */
@@ -109,6 +113,8 @@ function resetUI() {
   DISCONNECT_BUTTON.setAttribute('class', 'hidden');
   HOST_FORM.setAttribute('class', 'hidden');
   JOIN_FORM.setAttribute('class', 'hidden');
+
+  MAIN.setAttribute('class', 'hidden');
 }
 
 function logError(error) {
@@ -132,6 +138,10 @@ function addListenersToChannel(channel) {
     HOST_BUTTON.setAttribute('class', 'hidden');
     JOIN_BUTTON.setAttribute('class', 'hidden');
     DISCONNECT_BUTTON.setAttribute('class', '');
+
+    MAIN.setAttribute('class', '');
+
+    CHAT_FORM.message.focus();
   });
   channel.addEventListener('message', (event) => {
   });
