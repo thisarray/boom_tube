@@ -105,6 +105,23 @@ const CHAT_FORM = document.querySelector('#chatForm');
 const CHAT_HISTORY = document.querySelector('#chatHistory');
 
 /*
+ * Add message to the chat history with the appropriate CSS class based on isRemote.
+ */
+function addMessageToHistory(message, isRemote = false) {
+  let paragraph = document.createElement('p'),
+      text = document.createTextNode(message);
+  paragraph.appendChild(text);
+  if (isRemote) {
+    paragraph.setAttribute('class', 'remote');
+  }
+  else {
+    paragraph.setAttribute('class', 'local');
+  }
+
+  CHAT_HISTORY.appendChild(paragraph);
+}
+
+/*
  * Reset the user interface elements to their initial states.
  */
 function resetUI() {
@@ -144,6 +161,7 @@ function addListenersToChannel(channel) {
     CHAT_FORM.message.focus();
   });
   channel.addEventListener('message', (event) => {
+    addMessageToHistory(event.data, true);
   });
   channel.addEventListener('close', (event) => {
     console.log('Data channel is closed.');
