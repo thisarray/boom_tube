@@ -318,6 +318,19 @@ JOIN_FORM.addEventListener('submit', (event) => {
 
   event.preventDefault();
 });
+
+CHAT_FORM.addEventListener('submit', (event) => {
+  if (channel != null) {
+    let value = event.target.message.value;
+    addMessageToHistory(value, false);
+    channel.send(value);
+
+    event.target.message.value = '';
+    event.target.focus();
+  }
+
+  event.preventDefault();
+});
 </script>
 </body>
 
